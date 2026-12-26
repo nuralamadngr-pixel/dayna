@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Khusus - Meisya Diana Putri</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+        p.subtitle {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 25px;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="password"]:focus {
+            border-color: #6b46c1;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #6b46c1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #553c9a;
+        }
+        .error-message {
+            color: #e53e3e;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+        .letter-container {
+            display: none;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .letter-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #2d3748;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+        }
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Form Kata Sandi -->
+        <div id="auth-section">
+            <h1>Pesan Terkunci</h1>
+            <p class="subtitle">Halaman ini ditunjukkan khusus kepada Meisya Diana Putri.</p>
+            <input type="password" id="passwordInput" placeholder="Masukkan kata sandi...">
+            <button onclick="unlockLetter()">Buka Surat</button>
+            <div id="errorMessage" class="error-message">Kata sandi salah. Silakan coba lagi.</div>
+        </div>
+
+        <!-- Isi Surat -->
+        <div id="letterSection" class="letter-container">
+            <div class="letter-title">Dear Diana, Thank You &amp; Goodbye</div>
+            <p>Dear Diana,</p>
+            <p>Entah sejak kapan senyummu menjadi candu, barangkali sejak mataku tak lagi sanggup berpaling dari arahmu, atau sejak hatiku menyadari bahwa segala hal sederhana tentangmu selalu berhasil membuat hariku terasa utuh. Aku tak tahu seberapa besar peluang kita agar bisa bersatu. Tak pula aku mengerti seberapa lama lagi namaku akan terus bersinggah di kepalamu, yang kutahu saat ini hanyalah diantara ribuan wajah yang kutemui setiap hari, hanya pesonamu yang paling tinggal lama.</p>
+            <p>Ah sialan! Rupanya aku menyukaimu, bukan hanya karna aku kesepian, melainkan karena ada ketenangan dalam dirimu, yang selama ini kucari tanpa pernah kusadari.</p>
+            <p>Sayang, kuterbangkan beribu maaf untukmu sayang, maaf karena telah dicintai manusia malang sepertiku.</p>
+            <p>Untukmu yang takkan pernah bisa kumiliki, Sayang, kali ini ku harus melepasmu. Selamat dan sukses untuk diperjalanan panjangmu berikutnya yang penuh kejutan dan misteri. Terimakasih sayang, untuk perjalanan singkat yang akan selalu terukir manis dalam diorama isi pikiranku.</p>
+            <div class="signature">
+                Love,<br>
+                Nur Alam
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function unlockLetter() {
+            const input = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('errorMessage');
+            
+            if (input === "MeisyaDianaPutri") {
+                document.getElementById('auth-section').style.display = 'none';
+                document.getElementById('letterSection').style.display = 'block';
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Jalankan fungsi saat menekan tombol Enter
+        document.getElementById("passwordInput").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                unlockLetter();
+            }
+        });
+    </script>
+</body>
+</html>
